@@ -31,6 +31,46 @@ didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge{
 
 
 ============================================================================
+http://blog.csdn.net/mamong/article/details/24472851
+IOS HTTPS证书问题
+- (BOOL)connection:(NSURLConnection *)connection canAuthenticateAgainstProtectionSpace:(NSURLProtectionSpace *)protectionSpace  
+{  
+    NSLog(@"处理证书");  
+    return [protectionSpace.authenticationMethod isEqualToString:NSURLAuthenticationMethodServerTrust];  
+} 
+- (void)connection:(NSURLConnection *)connection didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge  
+{  
+    if (trusted) {  
+        [challenge.sender useCredential:[NSURLCredential credentialForTrust:challenge.protectionSpace.serverTrust] forAuthenticationChallenge:challenge];  
+    } else {  
+        [challenge.sender cancelAuthenticationChallenge:challenge];  
+    }  
+} 
+// 获取der格式CA证书路径  
+NSString *certPath = [[NSBundle mainBundle] pathForResource:@"ca" ofType:@"der"];  
+// 提取二进制内容  
+NSData *derCA = [NSData dataWithContentsOfFile:certPath];  
+  
+// 根据二进制内容提取证书信息  
+SecCertificateRef caRef = SecCertificateCreateWithData(NULL, (__bridge CFDataRef)derCA);  
+// 形成钥匙链  
+NSArray * chain = [NSArray arrayWithObject:(__bridge id)(caRef)];  
+  
+caChainArrayRef = CFBridgingRetain(chain);  
+  
+// 取出服务器证书  
+SecTrustRef trust = [[challenge protectionSpace] serverTrust];  
+  
+SecTrustResultType trustResult = 0;  
+// 设置为我们自有的CA证书钥匙连  
+int err = SecTrustSetAnchorCertificates(trust, caChainArrayRef);  
+if (err == noErr) {  
+    // 用CA证书验证服务器证书  
+    err = SecTrustEvaluate(trust, &trustResult);  
+}  
+CFRelease(trust);  
+// 检查结果  
+BOOL trusted = (err == noErr) && ((trustResult == kSecTrustResultProceed)||(trustResult == kSecTrustResultConfirm) || (trustResult == kSecTrustResultUnspecified));
 ============================================================================
 ============================================================================
 ============================================================================
