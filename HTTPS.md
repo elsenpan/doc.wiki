@@ -76,3 +76,10 @@ BOOL trusted = (err == noErr) && ((trustResult == kSecTrustResultProceed)||(trus
 ============================================================================
 ============================================================================
 ============================================================================
+http://www.jianshu.com/p/5969bbb4af9f 别说你会AFNetworking3.0/NSURLSession
+http://www.jianshu.com/p/6b9c8bd5005a iOS开发HTTPS实现之信任SSL证书和自签名证书
+https://github.com/cos6meteors/YMHttpsTest iOS开发信任SSL证书和自签名证书实现HTTPS
+http://www.jianshu.com/p/4b5d2d47833d iOS - HTTPS
+http://www.cocoachina.com/ios/20150811/12947.html 打造安全的App！iOS安全系列之 HTTPS
+http://www.cnblogs.com/jys509/p/5001566.html AFNetWorking https SSL认证
+http://www.jianshu.com/p/20d5fb4cd76d/comments/4155666 iOS中AFNetworking HTTPS的使用
