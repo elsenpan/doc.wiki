@@ -71,6 +71,11 @@ if (err == noErr) {
 CFRelease(trust);  
 // 检查结果  
 BOOL trusted = (err == noErr) && ((trustResult == kSecTrustResultProceed)||(trustResult == kSecTrustResultConfirm) || (trustResult == kSecTrustResultUnspecified));
+
+
+iOS 9之适配ATS
+使用nscurl对服务器进行检测:
+:nscurl --ats-diagnostics --verbose https://google.com
 ============================================================================
 ============================================================================
 ============================================================================
